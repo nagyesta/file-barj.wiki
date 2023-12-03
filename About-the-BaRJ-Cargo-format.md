@@ -26,4 +26,30 @@ The File BaRJ application needed an archive file format that could fulfill the f
 
 # Solution overview
 
+As the well-established formats, like ZIP or tar.gz did not match our expectations, since none of them managed to meet all requirements, a new format was designed and implemented from the ground up. The biggest challenges were around configurability and the ability to archive entries from a streaming source at least in case of the previously existing formats. In fairness, the encryption and hash calculation functions could have been added if we did them before putting the entries into the archives, but this raised it's own issues. For example this would mean, that we won't know the exact size of the encrypted data (because of padding and the addition of the IV) and we would be forced to use temp files for each archive entry, making the encryption and compression a two step process. The question of ordering these two operations comes up in [this advice](https://www.linkedin.com/advice/1/how-do-you-balance-data-security-performance#how-to-order-compression-and-encryption-operations?) as well, concluding, that it is essentially a trade-off. Encrypting first means that we are encrypting the repetitive data (encrypting more data) and we compress the "random" cipher data later. This can reduce the speed of the operation as we are working more by encrypting more data end we can face poorer compression percentages as well, because the encryption can scramble the repetitive parts. The following sources can contribute more to the topic: [1](https://crypto.stackexchange.com/questions/33737/is-it-better-to-encrypt-before-compression-or-vice-versa), [2](https://crypto.stackexchange.com/questions/2921/why-is-ciphertext-from-low-entropy-plaintext-not-compressible), [3](https://crypto.stackexchange.com/questions/29972/is-there-an-existing-cryptography-algorithm-method-that-both-encrypts-and-comp/29974#29974), [4](https://www.sciencedirect.com/science/article/pii/S2405844023048107). In conclusion, encrypting first is not a great fit for our use case, as we would like to reduce the archive size as much as possible and have some level of secrecy regarding the content.
+
+Regarding the ability to use streaming data, it is very easy to see why ZIP or TAR cannot do this, because they are writing the metadata of the entry first, then the content later. In order to know sizes (before and after compression) and checksums, one would need to use temporary files when streaming data must be added to the archive. This was a challenge, as in case of File BaRJ, the single threaded implementation is intentionally not using any temp files and does everything only with streams. As a result, the BaRJ Cargo format is only storing the archived (individually compressed, then encrypted) data in the main archive files (plural as the large logical archive is split into smaller chunks on the file system). In order to know which file starts where and ensure their integrity we have introduced an additional archive file containing an archive index with the following data:
+
+* Entry path in the archive
+* Entry type (directory, regular file, symbolic link)
+* Encryption flag
+* Entry content boundary locators (missing in case of directories)
+* Entry metadata content boundary locators (can contain arbitrary information which we want to add about the original file, such as permissions, tags, etc.)
+
+Each boundary locator contains the following:
+
+* Original size
+* Original hash
+* Archived size
+* Archived hash
+* Start pointer absolute from the start of the logical archive
+* End pointer absolute from the start of the logical archive
+* Chunk name where the entry's first byte is written
+* Chunk name where the entry's last byte is written
+* Start pointer relative to the chunk's start where the entry's first byte is written
+* End pointer relative to the chunk's start where the entry's last byte is written
+
+The following diagram can illustrate how this works:
+
 ![BaRJ Cargo files](https://raw.githubusercontent.com/nagyesta/file-barj/wiki_assets/.github/assets/FileFormat.png)
+
