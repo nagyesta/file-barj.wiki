@@ -77,8 +77,13 @@ The archival process makes sure to generate secure random IV values for each ent
 
 To avoid leaking the names and locations of the archive entries, we can provide an AES secret key to encrypt the index file as well. This process will use the same, compress then encrypt approach as mentioned earlier in case of the archive entry content. Since the index is encrypted as well, an attacker can waste more time on figuring out how many entries we may have, where do they start and end and what are the IV values used. Each of these can help us protect our valuable data a bit longer.
 
-## Performance?
+### Addressing the trade-off
+
+As previously mentioned, the BaRJ Cargo entries are encrypted after the compression step. It is worth noting though, that due to the configurable nature of the archival, the user can easily select no compression and avoid the whole controversy around the order of these operations. It can make sense if we assume that the cypher will not be compressible.
+
+## Performance
 
 TBD
 encryption and decryption supported both in single and. multi threaded
 support for getting one entry by only reading the relevant chunks vs. reading the whole set sequentially for multiple entries
+
