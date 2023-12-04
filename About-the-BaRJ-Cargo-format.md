@@ -76,3 +76,9 @@ The archival process makes sure to generate secure random IV values for each ent
 ### Encrypting the index
 
 To avoid leaking the names and locations of the archive entries, we can provide an AES secret key to encrypt the index file as well. This process will use the same, compress then encrypt approach as mentioned earlier in case of the archive entry content. Since the index is encrypted as well, an attacker can waste more time on figuring out how many entries we may have, where do they start and end and what are the IV values used. Each of these can help us protect our valuable data a bit longer.
+
+## Performance?
+
+TBD
+encryption and decryption supported both in single and. multi threaded
+support for getting one entry by only reading the relevant chunks vs. reading the whole set sequentially for multiple entries
