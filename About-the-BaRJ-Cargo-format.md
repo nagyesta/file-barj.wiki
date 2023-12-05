@@ -14,7 +14,7 @@ The File BaRJ application needed an archive file format that could fulfill the f
 5. The archive (and the low level SDK reading/writing it) must be temper resistant
    1. Having built-in, automatic verification that all required archive chunks exist and have the correct sizes.
    2. Having built-in, automatic hash verification.
-6. The low level SDK reading and writing the archive must have measures in place to avoid zip-slipping attacks
+6. The low level SDK reading and writing the archive must have measures in place to avoid path traversal attacks
    1. Only allow uniquely named entries
    2. Use normalized absolute paths for each entry inside the archive
    3. Disallow adding entries when their parent directory entries are not present in the archive
