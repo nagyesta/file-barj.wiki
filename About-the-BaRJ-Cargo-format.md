@@ -83,7 +83,21 @@ As previously mentioned, the BaRJ Cargo entries are encrypted after the compress
 
 ## Performance
 
-TBD
-encryption and decryption supported both in single and. multi threaded
-support for getting one entry by only reading the relevant chunks vs. reading the whole set sequentially for multiple entries
+The BaRJ Cargo format supports the following features which might help you achieve better performance during archival or accessing archived data.
+
+### Single threaded or parallel writes 
+
+The BaRJ Cargo format's low level SDK provides two implementations for writes:
+
+- The single threaded write is not using any temp files, performing archival in a single step.
+- The parallel implementation uses an executor for performing the compression and encryption steps parallel, then a separate thread can merge the generated temp files into the archive sequentially
+
+### Reading a single entry
+
+When reading a single entry, we don't need to read the full archive. This is thanks to the index details which we stored. The performance gain can be even more significant if we have more chunks, as the implementation can make sure, that we are not touching those chunks which are irrelevant for our entry in scope.
+
+### Reading multiple entries sequentially
+
+The implementation, which is recommended for multiple entries, uses an iterator, that can sequentially loop through the selected entries. Of course it tries to limit reads to the relevant files in these cases as well by starting at the first relevant chunk and ending right after the last entry. This restore process has a multi-threaded implementation that can open the archive N times and split the workload between the threads.
+
 
