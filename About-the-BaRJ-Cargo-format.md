@@ -1,6 +1,7 @@
 # TL;DR
 
-The BaRJ Cargo file format was designed during the implementation of the File BaRJ application to provide a bespoke solution for the use-cases of this backup and restore tool.
+> [!NOTE]  
+> The BaRJ Cargo file format was designed during the implementation of the File BaRJ application to provide a bespoke solution for the use-cases of this backup and restore tool.
 
 # Requirements
 
