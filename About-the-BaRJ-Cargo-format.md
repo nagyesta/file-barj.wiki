@@ -84,7 +84,7 @@ try (var stream = new BarjCargoArchiverFileOutputStream(config)) {
 }
 ```
 
-Will produce the following files:
+### The result
 
 #### barj.00001.cargo
 
