@@ -58,7 +58,7 @@ Each boundary locator contains the following:
 
 The following diagram can illustrate how this works:
 
-![BaRJ Cargo files](https://raw.githubusercontent.com/nagyesta/file-barj/wiki_assets/.github/assets/FileFormat.png)
+![FileFormat](https://github.com/nagyesta/file-barj/assets/308406/f827e0bf-5514-4e2f-b501-a838dfa98bdc)
 
 The archive contents and the index can be written in parallel. The properties file format was selected for the index format in order to further reduce the necessary memory footprint (since the properties file can be written sequentially with ease).
 
@@ -102,4 +102,14 @@ When reading a single entry, we don't need to read the full archive. This is tha
 The implementation, which is recommended for multiple entries, uses an iterator, that can sequentially loop through the selected entries. Of course it tries to limit reads to the relevant files in these cases as well by starting at the first relevant chunk and ending right after the last entry. This restore process has a multi-threaded implementation that can open the archive more than one times and split the workload between the threads.
 
 > [!TIP]
-> Based on our internal testing, using 2-3 threads is the sweet spot, balancing performance and resource use. It is worth noting, that it does not necessarily mean 2x-3x speed, because edge cases, like having one very large file and many small files can cause slow-downs. Feel free to experiment with different options and determine which is best for your data and your needs.
+> Based on our internal testing, using 2-3 threads is the sweet spot (both for read and write use-cases), balancing performance and resource use. It is worth noting, that it does not necessarily mean 2x-3x speed, because edge cases, like having one very large file and many small files can cause slow-downs. Feel free to experiment with different options and determine which is best for your data and your needs.
+
+### Configurable, optional operations
+
+The BaRJ Cargo format is configurable, every computation intensive operation can be turned off. As a result, users can make the trade-offs they want between:
+
+- File size and compression speed (using no compression at all in an edge case)
+- Security and archival speed (turning off encryption if it is not required)
+- Integrity guarantees and speed (using faster, but less reliable hash algorithms, or no hashing at all if it is not important)
+
+
