@@ -69,7 +69,7 @@ final var config = BarjCargoOutputStreamConfiguration.builder()
         .hashAlgorithm("SHA-256")
         .prefix("barj")
         .maxFileSizeMebibyte(1) //our minimal data won't reach the chunk limit
-        .compressionFunction(IoFunction.IDENTITY_OUTPUT_STREAM) //no compression to let us see the content
+        .compressionFunction(IoFunction.IDENTITY_OUTPUT_STREAM) //no compression to see the content
         .folder(Path.of("/tmp/dir"))
         .build();
 try (var stream = new BarjCargoArchiverFileOutputStream(config)) {
