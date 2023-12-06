@@ -185,10 +185,49 @@ last.entity.index:4
 total.size:174
 ```
 
-### Reading the entries of the example
+### Reading all entries of the example sequentially
 
 ```java
+final var config = BarjCargoInputStreamConfiguration.builder()
+        .hashAlgorithm("SHA-256")
+        .prefix("barj")
+        .compressionFunction(IoFunction.IDENTITY_INPUT_STREAM)
+        .folder(Path.of("/tmp/dir"))
+        .build();
 
+final var source = new BarjCargoArchiveFileInputStreamSource(config);
+final var iterator = source.getIterator();
+
+Assertions.assertTrue(iterator.hasNext());
+//verify /dir
+final var dir = iterator.next();
+Assertions.assertEquals(FileType.DIRECTORY, dir.getFileType());
+Assertions.assertEquals("/dir", dir.getPath());
+Assertions.assertEquals("arbitrary metadata of /dir", dir.getMetadata(null));
+//verify /dir/file1.ext
+Assertions.assertTrue(iterator.hasNext());
+final var file1 = iterator.next();
+Assertions.assertEquals(FileType.REGULAR_FILE, file1.getFileType());
+Assertions.assertEquals("/dir/file1.ext", file1.getPath());
+//the order is important, read content first!
+Assertions.assertArrayEquals("file1 content".getBytes(), file1.getFileContent(null).readAllBytes());
+Assertions.assertEquals("arbitrary metadata of /dir/file1.ext", file1.getMetadata(null));
+//verify /dir/file2.ext
+Assertions.assertTrue(iterator.hasNext());
+final var file2 = iterator.next();
+Assertions.assertEquals(FileType.SYMBOLIC_LINK, file2.getFileType());
+Assertions.assertEquals("/dir/file2.ext", file2.getPath());
+Assertions.assertEquals("/dir/file1.txt", file2.getLinkTarget(null));
+Assertions.assertEquals("arbitrary metadata of /dir/file2.ext", file2.getMetadata(null));
+//verify /dir/file3.ext
+Assertions.assertTrue(iterator.hasNext());
+final var file3 = iterator.next();
+Assertions.assertEquals(FileType.REGULAR_FILE, file3.getFileType());
+Assertions.assertEquals("/dir/file3.ext", file3.getPath());
+Assertions.assertArrayEquals("file3 content".getBytes(), file3.getFileContent(null).readAllBytes());
+Assertions.assertEquals("arbitrary metadata of /dir/file3.ext", file3.getMetadata(null));
+
+Assertions.assertFalse(iterator.hasNext());
 ```
 
 ## Security
