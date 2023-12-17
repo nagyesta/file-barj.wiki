@@ -4,6 +4,7 @@
 Welcome to the File BaRJ Wiki!
 
 ## Table of contents
+* [Glossary](https://github.com/nagyesta/file-barj/wiki/Glossary)
 * BaRJ Cargo archive format
   * [About the BaRJ Cargo format](https://github.com/nagyesta/file-barj/wiki/About-the-BaRJ-Cargo-format)
 * BaRJ Backup
