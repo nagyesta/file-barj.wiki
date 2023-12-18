@@ -1,6 +1,12 @@
-| Term             | Meaning                                                                            |
-| ---------------- | ---------------------------------------------------------------------------------- |
-| Backup           | |
-| Backup increment | |
-| Restore          | |
-| RSA keypair      | |
+| Term                 | Meaning                                                                            |
+| -------------------- | ---------------------------------------------------------------------------------- |
+| Backup               | |
+| Backup configuration | |
+| Backup increment     | |
+| Encrypted backup     | |
+| Full backup          | |
+| Full restore         | |
+| Incremental backup   | |
+| Partial restore      | |
+| Restore              | |
+| RSA keypair          | |
