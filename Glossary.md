@@ -1,7 +1,8 @@
 | Term                 | Meaning                                                                                                                |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | Backup               | _1._ The process of creating an archive containing the file contents and file metadata of the backup source. _2._ The archive (or archive parts) created as the result of the backup process.                                                                                 |
-| Backup configuration | |
+| Backup chunk         | An automatically created slice of a backup archive. The maximum file size of each chunk is defined in the backup configuration. File BaRJ writes the archive content sequentially and opens a new file (chunk) when the threshold is reached. |
+| Backup configuration | A configuration file using the predefined JSON format of the BaRJ configuration data. This file is used for every backup operation (allowing an easy way for scheduling the backup jobs). The configuration options and some recommended values can be found [here](https://github.com/nagyesta/file-barj/wiki/Backup-job-configuration-tips). |
 | Backup increment     | The result of a full or incremental backup process. Includes the backed up content and the backup metadata which was created as the result of the backup execution. For example, executing 1 full backup and then 2 incremental backups will generate 3 backup increments.      |
 | Encrypted backup     | |
 | Full backup          | Creating a backup that contains all files in scope regardless of the existence of previous backups of the same job.    |
