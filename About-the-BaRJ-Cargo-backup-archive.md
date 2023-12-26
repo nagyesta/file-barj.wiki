@@ -25,6 +25,11 @@ The full set of metadata captured during the backup process is stored in the Bac
 
 Each manifest contains a long list of metadata, such as:
 
+- The set of backup increment versions represented by the manifest
+- The version of the File BaRJ job generating the backup increment
+- The timestamp when the backup was started
+- The file name prefix of the backup archive files belonging to the current backup increment
+- The actual backup type used when the backup was executed (Can differ from the configuration, for example in case of the first full backup of an incremental backup job)
 - The backup configuration JSON used for the creation of the backup
 - The set of encrypted DEKs (AES keys) which are used for data encryption in case the backup is encrypted
 - The file metadata for each file in scope. These contain details such as:
