@@ -21,7 +21,7 @@ The full set of metadata captured during the backup process is stored in the Bac
 1. One under the `.history` folder that contains a GZip archived variant of the JSON manifest without using encryption. This is required in order to allow the scheduled backup to run without the need for the private key of the RSA key pair to be available for the job.
 2. The second is stored as a `*.manifest.cargo` file. This is encrypted as well in case the backup configuration defines a KEK. This can be safely stored together with the backup files, for example in case they are transferred to an offline location for increased durability of the backup. These are used during the restore process.
 
-## Contents
+## The contents of the manifest
 
 Each manifest contains a long list of metadata, such as:
 
