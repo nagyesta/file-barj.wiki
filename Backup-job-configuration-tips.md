@@ -1,3 +1,5 @@
+## Backup configuration options
+
 The backup configuration has the following options.
 
 | Option                | Type                     | Meaning                                                                              |
