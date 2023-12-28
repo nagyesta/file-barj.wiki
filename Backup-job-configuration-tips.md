@@ -37,3 +37,21 @@ A simple example configuration can be seen below:
     ]
 }
 ```
+
+## Tips
+
+### Security
+
+If security is important for you, make sure to always provide a KEK (4096 bit RSA public key) in the encryption_key property. This will automatically turn on automatic AES DEK generation as well as encryption of each archived entry, and each piece of metadata.
+
+### Reducing archive size
+
+As backups can take a lot of space, it can be useful to reduce the size of the backup archives. Multiple features can be used for this, such as:
+- Using incremental backups can make sure that only the changed files are stored
+- Selecting the KEEP_ONE_PER_BACKUP duplication strategy can make sure each file is only stored once across all versions. It is recommended to enable hash calculation as well by selecting a hash algorithm other than NONE.
+- Using GZIP or BZIP2 compression can reduce the size of each backup entry
+- Regularly merging the increments when we are sure that we no longer need to restore to a particular point in time can eliminate unimportant states of files which change frequently
+
+### Performance
+
+Using encryption and compression can slow down backup creation. If performance is more important than security or the size of the archive, you can opt to disable these features as a trade-off. At the same time, the implementation supports multi-threaded backup and restore functionality, that can help you mitigate the overhead caused by these expensive options.
