@@ -57,6 +57,24 @@ Each manifest contains a long list of metadata, such as:
   - Hash value, representing the original hash of the file contents using the hash algorithm selected in the configuration. (optional)
   - Files, containing the set of Ids which are referencing the related file metadata entries
 
+## How is the metadata used?
+
+The aforementioned metadata was designed to be helpful with the following use-cases:
+
+### Eliminate duplicates in the archive
+
+As the file metadata is not 1:1 related to the archive entry metadata, we can easily indicate, that an entry in the archive belongs to multiple files. Each file might have different name, permission, etc. but the content can be exactly the same, potentially reducing the archive size.
+
+In addition to this, each archive metadata can specify a version number (identifying the backup increment) and an entry name (identifying the entry from the entries of the given increment) to locate the archived entry. As a result, we can easily reference any previous entry from existing backup increments when a new backup increment is being created. This way, we can even point to already stored copies if a new copy of the same file appears in an incremental backup.
+
+### Merging backup increments
+
+Since the BaRJ Cargo archive is storing individually compressed and encrypted entries, we can easily merge multiple backup increments into a single archive without the need to re-encrypt or re-compress them. This is further supported by the fact, that each increment has a full metadata snapshot of the files available at the time of the increment is created (including the files deleted since the last backup was created). Using this information, it is very easy to find out which entry is needed after the merge and which can be thrown out because it is no longer referenced.
+
+### Verifying archive integrity
+
+The archived and original hash values in the archive metadata are very helpful for the verification steps. This way, we can be sure, that the operation was completed and produced the exact same result we expect. Also, these checksum values are used by the BaRJ Cargo archive as well, it can preform additional verification steps and raise errors in case a file became corrupted.
+
 # Storing content
 
 - mention that names in the archive do not match path
