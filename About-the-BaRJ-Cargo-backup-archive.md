@@ -30,7 +30,7 @@ Each manifest contains a long list of metadata, such as:
 - The timestamp when the backup was started
 - The file name prefix of the backup archive files belonging to the current backup increment
 - The actual backup type used when the backup was executed (Can differ from the configuration, for example in case of the first full backup of an incremental backup job)
-- The backup configuration JSON used for the creation of the backup
+- The backup configuration JSON used for the creation of the backup, including the KEK we need to use for DEK encryption
 - The set of encrypted DEKs (AES keys) which are used for data encryption in case the backup is encrypted
 - The file metadata for each file in scope. These contain details such as:
   - Id (unique Id of each file)
@@ -74,6 +74,10 @@ Since the BaRJ Cargo archive is storing individually compressed and encrypted en
 ### Verifying archive integrity
 
 The archived and original hash values in the archive metadata are very helpful for the verification steps. This way, we can be sure, that the operation was completed and produced the exact same result we expect. Also, these checksum values are used by the BaRJ Cargo archive as well, it can preform additional verification steps and raise errors in case a file became corrupted.
+
+### Using multiple DEKs and IVs
+
+Each manifest has a set of DEKs (in case a KEK was provided). These are automatically assigned to each random generated archive entry UUID. This way, we can expect that each DEK will only be reused for some of the archive entries (~1/16th of all entries in the increment). Also, thanks to the built-in encryption of the BaRJ Cargo format, each entry will use a random IV.
 
 # Storing content
 
