@@ -11,4 +11,27 @@ The backup configuration has the following options.
 | file_name_prefix      | String                   | The prefix of each backup archive file. Must use characters which are allowed by the file system and OS. Can be a good idea to use only alphanumeric characters, dashes and underscores for simplicity. |
 | destination_directory | String (Absolute path)   | The absolute path of a directory where we want to store the backup archives. |
 | sources               | Set (Backup source)      | Defines the source folders/files and the relevant match criteria. Each Backup source has to be mutually exclusive (to guarantee, that each file can only be included due to matching one source). A backup source has a path component, defining the root of the source, an include_patterns list, defining the glob patterns identifying the files matching under the root path, and an optional exclude_patterns list that can be used for excluding some of the matching files using the same glob matching pattern as before. |
-TBD
+
+## Example configuration
+
+A simple example configuration can be seen below:
+
+```json
+{
+    "backup_type" : "FULL",
+    "hash_algorithm" : "SHA256",
+    "compression_algorithm" : "GZIP",
+    "encryption_key" : null,
+    "duplicate_strategy" : "KEEP_EACH",
+    "chunk_size_mebibyte" : 500,
+    "file_name_prefix" : "backup-gzip-unencrypted",
+    "destination_directory" : "file:///tmp/backup-destination/",
+    "sources" : [ 
+        {
+            "path" : "file:///home/user/",
+            "include_patterns": [ "**" ],
+            "exclude_patterns": [ ".m2", ".m2/**" ],
+         }
+    ]
+}
+```
