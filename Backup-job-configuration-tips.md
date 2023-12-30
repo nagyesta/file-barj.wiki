@@ -52,6 +52,32 @@ As backups can take a lot of space, it can be useful to reduce the size of the b
 - Using GZIP or BZIP2 compression can reduce the size of each backup entry
 - Regularly merging the increments when we are sure that we no longer need to restore to a particular point in time can eliminate unimportant states of files which change frequently
 
+#### Understanding the different duplication strategies
+
+##### KEEP_EACH
+
+This setting ignores duplications, meaning that every copy of the file will be stored without considering the fact that we have already stored the same content previously as illustrated on the picture below.
+
+![Backup_DuplicationHandlingStrategy-KEEP_EACH](https://github.com/nagyesta/file-barj/assets/308406/b549af68-9a2e-4fe1-aa4a-0819648bdd14)
+
+As you can see, the `A` content is saved in multiple copies.
+
+##### KEEP_ONE_PER_INCREMENT
+
+As the next logical step, we can eliminate duplicates from each increment by only keeping one of them and using links to reference their content from multiple files.
+
+![Backup_DuplicationHandlingStrategy-KEEP_ONE_PER_INCREMENT](https://github.com/nagyesta/file-barj/assets/308406/bd317673-22dd-49ba-bd52-d9621d001e81)
+
+Please notice the arrows (links) and the dashed lines indicating the duplications which were not inserted unnecessarily!
+
+##### KEEP_ONE_PER_BACKUP
+
+As the most aggressive strategy, we can try to eliminate duplications across each backup increment globally, making sure, that we are not adding the same file twice even in case of later increments.
+
+![Backup_DuplicationHandlingStrategy-KEEP_ONE_PER_BACKUP](https://github.com/nagyesta/file-barj/assets/308406/1daa17c4-034e-4e44-aa3d-a4516b94d679)
+
+This illustration shows even more links than the previous.
+
 ### Performance
 
 Using encryption and compression can slow down backup creation. If performance is more important than security or the size of the archive, you can opt to disable these features as a trade-off. At the same time, the implementation supports multi-threaded backup and restore functionality, that can help you mitigate the overhead caused by these expensive options.
