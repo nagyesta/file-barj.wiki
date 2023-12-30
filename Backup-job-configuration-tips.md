@@ -58,7 +58,7 @@ As backups can take a lot of space, it can be useful to reduce the size of the b
 
 This setting ignores duplications, meaning that every copy of the file will be stored without considering the fact that we have already stored the same content previously as illustrated on the picture below.
 
-![Backup_DuplicationHandlingStrategy-KEEP_EACH](https://github.com/nagyesta/file-barj/assets/308406/b549af68-9a2e-4fe1-aa4a-0819648bdd14)
+![Backup_DuplicationHandlingStrategy-KEEP_EACH](https://github.com/nagyesta/file-barj/assets/308406/a1550466-4906-4d4c-b09b-7a7418a61f77)
 
 As you can see, the `A` content is saved in multiple copies.
 
@@ -66,7 +66,7 @@ As you can see, the `A` content is saved in multiple copies.
 
 As the next logical step, we can eliminate duplicates from each increment by only keeping one of them and using links to reference their content from multiple files.
 
-![Backup_DuplicationHandlingStrategy-KEEP_ONE_PER_INCREMENT](https://github.com/nagyesta/file-barj/assets/308406/bd317673-22dd-49ba-bd52-d9621d001e81)
+![Backup_DuplicationHandlingStrategy-KEEP_ONE_PER_INCREMENT](https://github.com/nagyesta/file-barj/assets/308406/23e9e845-3a40-4b4c-ab91-60fa29d04985)
 
 Please notice the arrows (links) and the dashed lines indicating the duplications which were not inserted unnecessarily!
 
@@ -74,7 +74,7 @@ Please notice the arrows (links) and the dashed lines indicating the duplication
 
 As the most aggressive strategy, we can try to eliminate duplications across each backup increment globally, making sure, that we are not adding the same file twice even in case of later increments.
 
-![Backup_DuplicationHandlingStrategy-KEEP_ONE_PER_BACKUP](https://github.com/nagyesta/file-barj/assets/308406/1daa17c4-034e-4e44-aa3d-a4516b94d679)
+![Backup_DuplicationHandlingStrategy-KEEP_ONE_PER_BACKUP](https://github.com/nagyesta/file-barj/assets/308406/b73fe345-d964-4996-92f3-8d3be5744d09)
 
 This illustration shows even more links than the previous.
 
