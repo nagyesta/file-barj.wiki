@@ -69,7 +69,7 @@ In addition to this, each archive metadata can specify a version number (identif
 
 ### Merging backup increments
 
-Since the BaRJ Cargo archive is storing individually compressed and encrypted entries, we can easily merge multiple backup increments into a single archive without the need to re-encrypt or re-compress them. This is further supported by the fact, that each increment has a full metadata snapshot of the files available at the time of the increment is created (including the files deleted since the last backup was created). Using this information, it is very easy to find out which entry is needed after the merge and which can be thrown out because it is no longer referenced.
+Since the BaRJ Cargo archive is storing individually compressed and encrypted entries, we can easily merge multiple backup increments into a single archive without the need to re-encrypt or re-compress them. This is further supported by the fact, that each increment has a full metadata snapshot of the files available at the time of the increment is created. Using this information, it is very easy to find out which entry is needed after the merge and which can be thrown out because it is no longer referenced.
 
 ### Verifying archive integrity
 
