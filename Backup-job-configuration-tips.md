@@ -8,7 +8,7 @@ The backup configuration has the following options.
 | hash_algorithm        | Enum                     | Defines which hash algorithm should be used for ensuring file integrity and finding duplicated files. Possible values: NONE, MD5, SHA1, SHA256, SHA512 |
 | compression_algorithm | Enum                     | Selects the compression algorithm which should be used for the archive. Possible values: NONE, BZIP2, GZIP |
 | encryption_key        | Base64 String (nullable) | The KEK (RSA public key) that should be used for key encryption. |
-| duplicate_strategy    | Enum                     | Instructs the backup algorithm to keep each duplicated version as is, store only one of the per the current backup increment, or eliminate duplications even across multiple backup increments. Using KEEP_EACH is expected to produce the biggest archives, but the benefit of the other two options can depend on the number of duplications in the file set. Possible values: KEEP_EACH, KEEP_ONE_PER_INCREMENT, KEEP_ONE_PER_BACKUP |
+| duplicate_strategy    | Enum                     | Instructs the backup algorithm to keep each duplicated version as is, store only one of the per the current backup increment, or eliminate duplications even across multiple backup increments. Using KEEP_EACH is expected to produce the biggest archives, but the benefit of the other two options can depend on the number of duplications in the file set. Possible values: KEEP_EACH, KEEP_ONE_PER_BACKUP |
 | chunk_size_mebibyte   | int (larger than 0)      | Sets an upper threshold for the size of each archive chunk. Can be useful in case the archive will be transferred to a file system or online storage service where the file size is limited. Also, partial restores can benefit from only reading the relevant chunks if there are multiple of them. | 
 | file_name_prefix      | String                   | The prefix of each backup archive file. Must use characters which are allowed by the file system and OS. Can be a good idea to use only alphanumeric characters, dashes and underscores for simplicity. |
 | destination_directory | String (file:// URI)     | The absolute path of a directory where we want to store the backup archives. |
@@ -62,17 +62,9 @@ This setting ignores duplications, meaning that every copy of the file will be s
 
 As you can see, the `A` content is saved in multiple copies.
 
-##### KEEP_ONE_PER_INCREMENT
-
-As the next logical step, we can eliminate duplicates from each increment by only keeping one of them and using links to reference their content from multiple files.
-
-![Backup_DuplicationHandlingStrategy-KEEP_ONE_PER_INCREMENT](https://github.com/nagyesta/file-barj/assets/308406/23e9e845-3a40-4b4c-ab91-60fa29d04985)
-
-Please notice the arrows (links) and the dashed lines indicating the duplications which were not inserted unnecessarily!
-
 ##### KEEP_ONE_PER_BACKUP
 
-As the most aggressive strategy, we can try to eliminate duplications across each backup increment globally, making sure, that we are not adding the same file twice even in case of later increments.
+With this strategy, we can try to eliminate duplications across each backup increment globally, making sure, that we are not adding the same file twice even in case of later increments.
 
 ![Backup_DuplicationHandlingStrategy-KEEP_ONE_PER_BACKUP](https://github.com/nagyesta/file-barj/assets/308406/b73fe345-d964-4996-92f3-8d3be5744d09)
 
