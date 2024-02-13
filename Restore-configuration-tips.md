@@ -24,7 +24,9 @@ This section shows a few interesting considerations you might need to have when 
 Partial restore is useful when you don't need the full content of the backup, but would like to access a single file or the contents of a single directory. In these cases you just need to define the relevant file or directory using the `--include-path` option. For example:
 
 ```cmd
-java -jar file-barj-job.jar --restore --backup-source /home/user/Backup/ --prefix gzip-backup --include-path /home/user/Pictures/
+java -jar file-barj-job.jar --restore --backup-source /home/user/Backup/ \
+     --prefix gzip-backup \
+     --include-path /home/user/Pictures/
 ```
 
 The above example restores the backup content of the /home/user/Pictures to the original location. 
@@ -50,3 +52,25 @@ java -jar file-barj-job.jar --restore \
 
 > [!IMPORTANT]  
 > The pairs we define above, must NOT overlap with each other in any way in order to ensure that the files will be restored as desired.
+
+### Should you allow deletions?
+
+In order to answer this question, we should first discuss what this deletion would remove. Perhaps the easiest way to understand this is when we have a directory named `dir` with the following files:
+
+- `/dir/a.txt`
+- `/dir/b.txt`
+
+We create a backup and then modify the content of each file. Then at some point we rename `a.txt` to `c.txt` and a new `d.txt` is created. If we decided that we wanted to restore the earlier backup, because we need the content of the original files, then we would end up with the following contents after the restore:
+
+- `/dir/a.txt` - with the content from the backup
+- `/dir/b.txt` - with the content from the backup
+- `/dir/c.txt` - with the updated content of the renamed `a.txt`
+- `/dir/d.txt` - with the new content
+
+As you can see, even without allowing deletions, we ended up deleting the new content of `b.txt` when the restore operation overwritten it. At the same time, the `c.txt` and `d.txt` remained as left-over files. The `--delete-missing` intends to delete the similar left-over file, allowing the restore operation to fully restore the original state of the `/dir/` backup directory.
+
+> [!NOTE]  
+> The deletions are only performed in case of the files in scope for the restore. For example, when `--include-path /dir/a.txt` is specified, the backup scope is reduced to only one file and nothing is deleted. 
+
+> [!IMPORTANT]  
+> Using `--include-path /dir/` (or restoring all files by not specifying the `include-path` option) broadens the scope to the whole `/dir/` directory and all files in it, therefore allowing the deletion of `c.txt` and `d.txt`. This is worth keeping in mind to avoid unintended deletions.
