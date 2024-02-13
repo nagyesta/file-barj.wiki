@@ -73,3 +73,6 @@ This illustration shows even more links than the previous.
 ### Performance
 
 Using encryption and compression can slow down backup creation. If performance is more important than security or the size of the archive, you can opt to disable these features as a trade-off. At the same time, the implementation supports multi-threaded backup and restore functionality, that can help you mitigate the overhead caused by these expensive options.
+
+> [!TIP]
+> Since the multi-threaded backup is using temp files in the backup directory, it can make sense to allow using only 1 thread for the backup process when the backup destination is a slow disk or accessible over the network. This is because the single threaded implementation in writing only once, allowing better efficiency in these I/O bound scenarios.
