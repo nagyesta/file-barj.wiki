@@ -54,8 +54,10 @@ java -jar file-barj-job.jar --restore \
 > The pairs we define above, must NOT overlap with each other in any way in order to ensure that the files will be restored as desired.
 
 ### Should you allow deletions?
+In order to answer this question, we should first discuss what this deletion would remove.
 
-In order to answer this question, we should first discuss what this deletion would remove. Perhaps the easiest way to understand this is when we have a directory named `dir` with the following files:
+#### What is deleted?
+Perhaps the easiest way to understand this is when we have a directory named `dir` with the following files:
 
 - `/dir/a.txt`
 - `/dir/b.txt`
@@ -74,3 +76,10 @@ As you can see, even without allowing deletions, we ended up deleting the new co
 
 > [!IMPORTANT]  
 > Using `--include-path /dir/` (or restoring all files by not specifying the `include-path` option) broadens the scope to the whole `/dir/` directory and all files in it, therefore allowing the deletion of `c.txt` and `d.txt`. This is worth keeping in mind to avoid unintended deletions.
+
+#### When should I allow/prevent deletions?
+
+Preventing deletions can make the most sense when we want to make sure newly created files are not removed or in case we are merging the contents of a backup archive with some already existing other files.
+
+At the same time, allowing deletions can be very useful when we want to have exactly the same content as it was when the backup was made, for example when we want to restore the full contents of a directory to an earlier state.
+
