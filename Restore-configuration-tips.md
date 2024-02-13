@@ -85,3 +85,16 @@ At the same time, allowing deletions can be very useful when we want to have exa
 
 ### Finding the optimal thread count
 
+Contrary to popular belief, more threads won't necessarily make something faster. For example, when we are restoring a backup, that used neither compression nor encryption, the whole restore process will be bound by I/O instead of the CPU. Throwing more threads to the problem will not make the process faster, in fact it might even make it slower when the multiple restore processes start to fight for the I/O bandwidth. With that said, let's look at a few examples below.
+
+#### High thread count use-cases
+
+If we are using compression and/or encryption on a fast disk, we can benefit from using more threads as it will:
+
+- Let us benefit from the more cores as we are decrypting and unpacking multiple files at the same time.
+- Speed up change detection checks, since we will be able to scan more files parallel.
+
+#### Low thread count use-cases
+
+Limiting the thread count to a lower number (or even 1) is useful when we suspect, that the disk we are using will become a bottle neck. For example when we are restoring from a network attached volume.
+
