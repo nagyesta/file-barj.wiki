@@ -5,7 +5,7 @@ Restoring a backup has plenty of options just like creating them. Please read th
 | Option | Type | Meaning |
 |--------|------|---------|
 | `--at-epoch-seconds` | integer | The date and time using UTC epoch seconds at which the content should be restored. |
-| `--backup-source` | path | Defines which directory contains the backup files.All relevant `.cargo` files must be directly in the specified folder (including the manifest, index and archive chunks). |
+| `--backup-source` | path | Defines which directory contains the backup files. All relevant `.cargo` files must be directly in the specified folder (including the manifest, index and archive chunks). |
 | `--delete-missing` | boolean | Allows deleting the files from the target directory that are matching the backup source patterns but are not present in the backup increment which is being restored. Default: false (off). |
 | `--dry-run` | boolean | Only simulates file operations if provided. Default: false (off). |
 | `--include-path` | archive path | Path of the file or directory which should be restored from the backup. Optional. If not provided, all files should be restored. The path defined here must use the original path where the files were at the time of the backup. |
@@ -14,3 +14,39 @@ Restoring a backup has plenty of options just like creating them. Please read th
 | `--prefix` | string | Defines the prefix of the backup files inside the backup directory. |
 | `--target-mapping` | from_dir=to_dir (mapping) | Defines where the files should be restored to by defining mappings that can specify which from_dir of the backup source should be restored to which to_dir (as if the two were equivalent). Optional.. The from_dir must use the path according to the backup's format, while the to_dir side should specify a folder on the current file system, therefore using valid paths on the restore FS. The option can be repeated, defining multiple mappings as a result. |
 | `--threads` | integer | Sets the number of threads to use. Default: 1 |
+
+## Restore considerations
+
+This section shows a few interesting considerations you might need to have when preparing for a restore.
+
+### Full vs. partial restore
+
+Partial restore is useful when you don't need the full content of the backup, but would like to access a single file or the contents of a single directory. In these cases you just need to define the relevant file or directory using the `--include-path` option. For example:
+
+```cmd
+java -jar file-barj-job.jar --restore --backup-source /home/user/Backup/ --prefix gzip-backup --include-path /home/user/Pictures/
+```
+
+The above example restores the backup content of the /home/user/Pictures to the original location. 
+
+> [!TIP]  
+> It is worth mentioning, that restoring the full backup content (somewhere, not necessarily to the original location) can be beneficial when we need access to most of the files.
+
+### Restoring to the original place or an alternative directory
+
+A backup is not only useful when we have lost a drive or computer due to a hardware failure or theft. It can be used as a save point as well, letting us to go back in time to access earlier versions of certain files. Restoring the full backup content to the original location can make most sense when the contents of the disk or computer were lost. Using an alternative location as restore destination should be used, when we want to simply access the previous versions of our files, or we are restoring on another machine (or even on a different OS). For example, when we are restoring a UNIX backup on Windows, the original location cannot even exist.
+
+When defining the mappings between the backup files (from) and the desired restore locations (to), we need to make sure we are using the right path formats. On the from side, we need to use the paths as they are found in the backup, while the to side must define paths according to the rules of the destination file system. 
+
+The following example shows mappings in case of a backup made on UNIX and the destination directories on Windows.
+
+```cmd
+java -jar file-barj-job.jar --restore \
+     --backup-source D:/Backup/ \
+     --prefix gzip-backup \
+     --target-mapping /home/user/Pictures/=C:/FromUnix/Pictures \
+     --target-mapping /home/user/Music/=C:/FromUnix/Music
+```
+
+> [!IMPORTANT]  
+> The pairs we define above, must NOT overlap with each other in any way in order to ensure that the files will be restored as desired.
