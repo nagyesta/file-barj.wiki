@@ -7,7 +7,7 @@ Restoring a backup has plenty of options just like creating them. Please read th
 | `--at-epoch-seconds` | integer | The date and time using UTC epoch seconds at which the content should be restored. |
 | `--backup-source` | path | Defines which directory contains the backup files. All relevant `.cargo` files must be directly in the specified folder (including the manifest, index and archive chunks). |
 | `--delete-missing` | boolean | Allows deleting the files from the target directory that are matching the backup source patterns but are not present in the backup increment which is being restored. Default: false (off). |
-| `--dry-run` | boolean | Only simulates file operations if provided. Default: false (off). |
+| `--dry-run` | boolean | Only simulates file operations if provided. Default: false (off). This can be particularly useful when we want to first see what would happen to our file system if the backup would be restored before actually performing the restore. For example in case we are not sure about our restore configuration. |
 | `--include-path` | archive path | Path of the file or directory which should be restored from the backup. Optional. If not provided, all files should be restored. The path defined here must use the original path where the files were at the time of the backup. |
 | `--key-alias` | string | The alias of the key inside the P12 store containing the key decryption key. Default: default |
 | `--key-store` | path | Defines where the P12 key store containing the key decryption key can be found. Required only if the backup was encrypted. |
@@ -82,4 +82,6 @@ As you can see, even without allowing deletions, we ended up deleting the new co
 Preventing deletions can make the most sense when we want to make sure newly created files are not removed or in case we are merging the contents of a backup archive with some already existing other files.
 
 At the same time, allowing deletions can be very useful when we want to have exactly the same content as it was when the backup was made, for example when we want to restore the full contents of a directory to an earlier state.
+
+### Finding the optimal thread count
 
