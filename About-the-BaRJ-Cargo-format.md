@@ -178,11 +178,12 @@ arbitrary metadata of /dirfile1 contentarbitrary metadata of /dir/file1.ext/dir/
 00000004.metadata.orig.hash:bc44ce95ea353244949dc3da703a68f0c49c3860f5652261033db22d194e6b55
 00000004.metadata.arch.size:36
 00000004.metadata.arch.hash:bc44ce95ea353244949dc3da703a68f0c49c3860f5652261033db22d194e6b55
-last.cnunk.index:1
-last.cnunk.size:174
-max.cnunk.size:1048576
+last.chunk.index:1
+last.chunk.size:174
+max.chunk.size:1048576
 last.entity.index:4
 total.size:174
+version:2
 ```
 
 ### Reading all entries of the example sequentially
